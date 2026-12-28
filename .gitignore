@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+node_modules/
+werkzeuge/simulation/kk3
+werkzeuge/proberunden/*/
+.DS_Store
+Thumbs.db
