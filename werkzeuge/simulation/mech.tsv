@@ -1,0 +1,438 @@
+ABE	1	2	3	fL=1
+ABE	2	3	3	fm=1
+ABE	3	6	4	ra=1
+ABE	4	2	3	xg=-1
+ABE	5	7	4	nh=1
+ABE	6	6	3	am=1:.1
+ABE	7	3	4	as=1:.2
+ABE	8	6	3	mk=1
+ABE	9	5	3	am=1:.12
+ABE	10	5	3	pl=1
+ABE	11	5	3	ra=1:.12
+ABE	12	6	4	as=1:.12
+ABE	13	7	3	vs=1 vh=1
+ABE	14	5	3	rk=2:.15
+ABE	15	3	4	ra=1:.3
+ABE	16	5	3	d1=-9 d2=1
+ABE	17	4	4	rk=1:.5
+ABE	18	4	4	ra=1:.15 as=1:.1
+ABE	19	4	4	am=1:.06
+ABE	20	5	3	st=1
+ABE	21	5	4	fs=2:.15
+ABE	22	5	3	da=1
+ABE	23	4	3	dl=1
+ABE	24	5	4	am=1:.12
+ABP	1	0	0	am=1:.1
+ABP	2	0	0	dm=1
+ABP	3	0	0	fs=2
+ABP	4	0	0	pD=1
+ABP	5	0	0	dm=1 x2=1
+ABP	6	0	0	dm=1 pf=1
+ABP	7	0	0	fm=1
+ABP	8	0	0	rk=2
+ABP	9	0	0	r1=1:.2 rl=1:.2
+ABP	10	0	0	ra=1:.3
+ABP	11	0	0	n9=1
+ABP	12	0	0	dm=1 pl=-2
+ABP	13	0	0	am=1:.45
+ABP	14	0	0	fn=1
+ABP	15	0	0	hd=1
+ABP	16	0	0	ra=1:.35
+ABP	17	0	0	pw=1
+ABP	18	0	0	rm=1
+ABP	19	0	0	vw=1
+ABP	20	0	0	ls=1 rl=1
+ABP	21	0	0	xk=-1 xg=1
+ABP	22	0	0	rl=1
+ABP	23	0	0	rg=1
+ABP	24	0	0	ax=1:.42 as=1:.58
+ABS	1	0	0	wa=GE ws=10 we=h
+ABS	2	0	0	wa=GR ws=10 we=h
+ABS	3	0	0	wa=0 wi=1 we=l4
+ABS	4	0	0	wa=0 we=l3
+ABS	5	0	0	wa=KR ws=10 we=h
+ABS	6	0	0	wa=0 wp=.85 we=l4
+ABS	7	0	0	wa=GE ws=10 we=h
+ABS	8	0	0	wa=KR ws=10 we=h
+ABS	9	0	0	wa=GE ws=10 we=h
+ABS	10	0	0	wa=GR ws=10 we=h
+ABS	11	0	0	wa=GE ws=10 we=h
+ABS	12	0	0	wa=CH ws=10 we=h
+ABS	13	0	0	wa=CH ws=10 we=h
+ABS	14	0	0	wa=KR ws=10 we=h
+ABS	15	0	0	wa=GR ws=10 we=h
+ABS	16	0	0	wa=KR ws=10 we=h
+ABS	17	0	0	wa=CH ws=10 we=h
+ABS	18	0	0	wa=GE ws=10 we=h
+ABS	19	0	0	wa=0 wp=.9 we=l4
+ABS	20	0	0	wa=GR ws=10 we=h
+ABS	21	0	0	wa=0 wl=2 we=l5
+ABS	22	0	0	wa=GR ws=10 we=h
+ABS	23	0	0	wa=0 wp=.95 we=l3
+ABS	24	0	0	wa=CH ws=10 we=h
+ABT	1	0	0	CHp=1 ts=1
+ABT	2	0	0	mx=2 ts=1:.8
+ABT	3	0	0	GEp=1 ts=1:.6
+ABT	4	0	0	pt=1 tP=1
+ABT	5	0	0	KRp=1 ts=1:.8
+ABT	6	0	0	gS=1 ts=1:.5
+ABT	7	0	0	GRp=1 ts=1:.8
+ABT	8	0	0	hz1=1 ts=1:.8
+ABT	9	0	0	pF=2 ts=1:.8
+ABT	10	0	0	KRp=1 ts=1:.8
+ABT	11	0	0	mx=2 ts=1:.8
+ABT	12	0	0	rwA=1 ts=1
+ABT	13	0	0	KRp=1 ts=1:.8
+ABT	14	0	0	pF=2 ts=1:.5
+ABT	15	0	0	GRp=1 ts=1:.5
+ABT	16	0	0	CHp=1 ts=1
+ABT	17	0	0	rwA=1 ts=1
+ABT	18	0	0	mx=2 ts=1
+ABT	19	0	0	CHp=1 ts=1
+ABT	20	0	0	hz1=1 ts=1:.5
+ABT	21	0	0	GEp=1 ts=1
+ABT	22	0	0	GEp=1 ts=1
+ABT	23	0	0	c4=1 ts=1
+ABT	24	0	0	GRp=1 ts=1
+AU	7	0	0	
+AU	8	0	0	
+AU	9	0	0	
+AU	10	0	0	
+AU	11	0	0	
+AU	12	0	0	
+BE	1	0	0	KRp=1 br=1
+BE	2	0	0	GEp=1 fal=1
+BE	3	0	0	GRp=1 ts=1:.3
+BE	4	0	0	hK=1 ts=1:.2
+BE	5	0	0	CHp=1:.95
+BE	6	0	0	eS=1
+BE	7	0	0	KRp=1 ts=1:.3
+BE	8	0	0	KRp=1 ts=1:.1
+BE	9	0	0	KRp=1:.9
+BE	10	0	0	KRp=1 ts=1:.2
+BE	11	0	0	KRp=1 GEm=1
+BE	12	0	0	KRp=1:.9
+BE	13	0	0	KRp=1 ts=1:.4
+BE	14	0	0	GEp=1 zA=1
+BE	15	0	0	GEp=1 ts=1:.2
+BE	16	0	0	GEp=1 ts=1:.3
+BE	17	0	0	GEp=1 ts=1
+BE	18	0	0	GEp=1 ts=1
+BE	19	0	0	GEp=1 ts=1:.2
+BE	20	0	0	GEp=1 ts=1
+BE	21	0	0	GRp=1
+BE	22	0	0	GRp=1:.85
+BE	23	0	0	GRp=1 ts=1
+BE	24	0	0	GRp=1 zs=2
+BE	25	0	0	GRp=1 ts=1:.4
+BE	26	0	0	GRp=1
+BE	27	0	0	GRp=1
+BE	28	0	0	CHp=1 ts=1
+BE	29	0	0	CHp=1
+BE	30	0	0	CHp=1:.9
+BE	31	0	0	CHp=1 fN=1
+BE	32	0	0	CHp=1:.9
+BE	33	0	0	CHp=1:.9
+BE	34	0	0	CHp=1 ts=1
+BE	35	0	0	eO=1
+BE	36	0	0	eA=2
+BE	37	0	0	e1=5
+BE	38	0	0	hz1=1
+BE	39	0	0	eW=2
+BE	40	0	0	eK=2
+BE	41	0	0	rv=3
+BE	42	0	0	pF=2 ts=1:.2
+BE	43	0	0	mx=2
+BE	44	0	0	h0f=1
+BE	45	0	0	noA=1 mx=1
+BE	46	0	0	p1=1
+BE	47	0	0	c4=1
+BE	48	0	0	o3=3
+BE	49	0	0	o2=3
+BE	50	0	0	rf=1
+BE	51	0	0	rwA=1
+BE	52	0	0	upA=1
+BE	53	0	0	rwB=1
+BE	54	0	0	fr1=1
+BE	55	0	0	car=2
+BE	56	0	0	
+BE	57	0	0	rb=2
+BE	58	0	0	hD=1
+BE	59	0	0	bd=1
+BE	60	0	0	wS=1
+ER	1	0	0	p=CH o10=P o7=a1 o6=a3
+ER	2	0	0	p=CH/GR o10=B o7=a1 o6=a2,g2
+ER	3	0	0	p=CH o10=R o7=k2 o6=F
+ER	4	0	0	p=*GE o10=0 o7=- o6=d1,s1
+ER	5	0	0	p=GR o10=B o7=g-2 o6=a2
+ER	6	0	0	p=0 ch=1 oJ=s3,h3 oN=-
+ER	7	0	0	p=CH o10=H2 o7=a1 o6=d2,a1
+ER	8	0	0	p=GR o10=P o7=a1 o6=a3
+ER	9	0	0	p=0 gr=.85 o10=a2,H2 o6=F
+ER	10	0	0	p=KR o10=B o7=s2 o6=d2
+ER	11	0	0	p=*GE o10=0 o7=s1 o6=d1,s1
+ER	12	0	0	p=GR o10=g-2 o7=a1 o6=a2
+ER	13	0	0	p=GE o10=B o7=R o6=a2
+ER	14	0	0	p=0 ch=1 oJ=s2,h2 oN=-
+ER	15	0	0	p=CH/GR o10=B o7=a1 o6=d2,a1
+ER	16	0	0	p=GR o10=H1,P o7=a1 o6=D1,a1
+ER	17	0	0	p=CH o10=g-3 o7=a1 o6=d2,a1
+ER	18	0	0	p=0 ch=.8 oJ=v2 oN=s2
+ER	19	0	0	p=k:GE o10=B o7=-,s1 o6=d2
+ER	20	0	0	p=0 wz=.8 e1=d1 e2=d1 e3=h2 e4=h2 e5=h4,s1 e6=h4,s1 oN=s1
+ER	21	0	0	p=GR o10=v4 o7=a1 o6=a3
+ER	22	0	0	p=*KR o10=v1 o7=- o6=d1,s1
+ER	23	0	0	p=CH/GR o10=P o7=a1 o6=d2,a1
+ER	24	0	0	p=0 wz=1 e1=d1 e2=s1 e3=s1 e4=s1 e5=s1 e6=B
+EZ1	1	5	4	fd=1:.15
+EZ1	2	4	4	am=1:.1
+EZ1	3	6	4	rh=1:.1 rk=2:.1
+EZ1	4	4	4	ra=1:.3 nurE=1
+EZ1	5	3	4	pl=1
+EZ1	6	5	4	nh=1
+EZ1	7	4	4	fs=1:.5
+EZ1	8	5	4	ra=1:.15
+EZ1	9	5	4	am=1:.12
+EZ1	10	4	4	rm=1:.4
+EZ1	11	4	4	as=2:.12
+EZ1	12	5	4	fm=1
+EZ2	1	0	0	hd=1
+EZ2	2	0	0	d3=1
+EZ2	3	0	0	zD=1
+EZ2	4	0	0	pg1=1
+EZ2	5	0	0	fd=1:.1
+EZ2	6	0	0	ra=1:.3
+EZ2	7	0	0	f2=1
+EZ2	8	0	0	xk=-1
+EZ2	9	0	0	rk=2:.25
+EZ2	10	0	0	ra=1:.12
+EZ2	11	0	0	r3=1
+EZ2	12	0	0	ra=1:.25
+EZP	1	0	0	no=1:.05
+EZP	2	0	0	hx=1
+EZP	3	0	0	fn=1
+EZP	4	0	0	am=1:.1
+EZP	5	0	0	dm=1
+EZP	6	0	0	fg=1
+EZP	7	0	0	rD=1:.12
+EZP	8	0	0	hs=2
+EZP	9	0	0	pw=1
+EZP	10	0	0	fi=1
+EZP	11	0	0	am=1:.42
+EZP	12	0	0	pA=1
+EZS	1	0	0	wa=CH ws=7 wi=1 we=l3
+EZS	2	0	0	wa=GR ws=7 we=l4 wk=5
+EZS	3	0	0	wa=GE ws=7 we=l4
+EZS	4	0	0	wa=0 we=n3
+EZS	5	0	0	wa=CH ws=7 we=l3
+EZS	6	0	0	wa=CH ws=7 we=l4
+EZS	7	0	0	wa=KR ws=7 we=l4
+EZS	8	0	0	wa=GE ws=7 we=l4
+EZS	9	0	0	wa=0 wc=3 we=l4
+EZS	10	0	0	wa=GR ws=7 we=l4
+EZS	11	0	0	wa=GR ws=7 we=l4
+EZS	12	0	0	wa=CH ws=7 we=l4
+FR	1	0	0	p=k:GE fal=1 o10=0 o7=d1 o6=D1,a1,F
+FR	2	0	0	rt=1 o10=P o6=a2
+FR	3	0	0	rt=1 o10=B o6=a3
+FR	4	0	0	rt=1 o10=H2 o6=a2
+FR	5	0	0	p=k:GE fal=1 o10=0 o7=d1,x2 o6=d2,x2
+FR	6	0	0	p=*KR o10=0 o7=- o6=u
+FR	7	0	0	p=k:KR o10=0 o7=- o6=d1,a2
+FR	8	0	0	rt=1 o10=P o6=a2
+FR	9	0	0	p=*GE o10=v1 o7=s1 o6=d1,s1
+FR	10	0	0	rt=1 o10=H2 o6=a3
+FR	11	0	0	p=k:KR o10=B o7=d1 o6=D1
+FR	12	0	0	rt=1 o10=B o6=a2
+FR	13	0	0	p=k:CH o10=a1 o7=a1 o6=d1,a2
+FR	14	0	0	rt=1 o10=B o6=a2
+FR	15	0	0	p=k:GE o10=0 o7=s2 o6=d1,a1,F
+FR	16	0	0	rt=1 o10=P o6=a2
+FR	17	0	0	p=*GE o10=0 o7=s1 o6=-,s2
+FR	18	0	0	rt=1 o10=H2 o6=a2
+GE	1	0	0	xg=-1:.4
+GE	2	0	0	xc=1 bk=1
+GE	3	0	0	zw=2 ba=1:.25
+GE	4	0	0	bp=1
+GE	5	0	0	hz=1
+GE	6	0	0	b2=1
+GE	7	0	0	hz=1 bk=1
+GE	8	0	0	xg=1 fs=1:.4
+GE	9	0	0	bk=3:.5
+GE	10	0	0	mk=-1 ba=2:.08
+GE	11	0	0	xk=1 xg=-1 ba=1:.15
+GE	12	0	0	rb=2 bk=1
+GE	13	0	0	xc=-1 b1=1
+GE	14	0	0	bk=1 b1=1
+GE	15	0	0	bV=1
+GE	16	0	0	ba=2:.15
+GE	17	0	0	ba=1:.9
+GE	18	0	0	los=1
+GE	19	0	0	ra=1:.12
+GE	20	0	0	sb=1 ba=1:.15
+GE	21	0	0	xr=1 ba=1:.35
+GE	22	0	0	zD=1 xk=1
+GE	23	0	0	g2=1 ba=1
+GE	24	0	0	xk=1 ba=2:.12
+MA	1	0	0	dm=-1 pl=2
+MA	2	0	0	paz=1
+MA	3	0	0	s7=1
+MA	4	0	0	kos=1
+MA	5	0	0	scharf=1 rk=2:.1
+MA	6	0	0	swp=1
+MA	7	0	0	f1=1
+MA	8	0	0	dm=1:.4
+MA	9	0	0	sl=2 d1=-9
+MA	10	0	0	z0=2
+MA	11	0	0	fs=1:.35
+MA	12	0	0	s6=1
+MA	13	0	0	dR=1:.12
+MA	14	0	0	fx=1
+MA	15	0	0	vs=2:.15
+MA	16	0	0	a3=1
+MA	17	0	0	av=-1 ps=1
+MA	18	0	0	v1=1
+MA	19	0	0	d1=-9
+MA	20	0	0	fd=-1:.8
+MA	21	0	0	dm=1 d3=-2
+MA	22	0	0	as=1:.2
+MA	23	0	0	x3=1
+MA	24	0	0	si=1
+MA	25	0	0	hd=1:.5
+MA	26	0	0	go=5
+MA	27	0	0	xk=-1 dm=-1
+MA	28	0	0	sl=3 bl=1
+MA	29	0	0	st=1
+MA	30	0	0	pl=-2
+MO	1	1	4	as=1:.1 wa=0 we=l4
+MO	2	2	3	pi=1 wa=KR ws=7 we=t3
+MO	3	3	3	fs=1 wa=GR ws=7 we=h wk=5
+MO	4	2	3	fl=1 wa=GE ws=7 we=p1
+MO	5	3	4	am=1:.13 wa=CH ws=10 we=x
+MO	6	2	4	rD=1:.25 wa=0 wp=.6 we=l3
+MO	7	3	3	ra=1:.2 wa=CH ws=7 we=h
+MO	8	3	4	d1=1 d2=-1 wa=GE ws=7 we=t3
+MO	9	4	3	as=1:.12 wa=CH ws=10 we=x
+MO	10	2	4	hs=2:.15 wa=0 wp=.9 we=l4
+MO	11	3	3	pl=2 wa=CH ws=7 we=l4
+MO	12	4	3	ra=1:.15 wa=KR ws=7 we=h
+MO	13	2	3	ls=1 wa=0 wc=3 we=l4
+MO	14	2	4	ra=1:.2 wa=GR ws=7 we=t3
+MO	15	4	3	fs=1:.12 wa=0 wA=1 we=l4
+MO	16	3	4	am=1:.12 wa=GR ws=10 we=x
+MO	17	1	4	xk=-1 xg=1 wa=GR ws=7 we=t3
+MO	18	3	3	fs=1:.3 wa=0 wp=.9 we=l3
+MO	19	3	3	fi=1 wa=0 wp=.9 we=l4
+MO	20	4	3	rk=1 wa=CH ws=7 we=h
+MO	21	3	4	am=1:.08 wa=KR ws=10 we=h
+MO	22	2	3	am=1:.5 wa=GE ws=7 we=l4
+MO	23	2	4	p0=1 wa=GE ws=7 we=h
+MO	24	3	3	aw=1:.16 wa=CH ws=7 we=l4
+MO	25	4	3	fh=1 wa=KR ws=7 we=l4
+MO	26	4	3	hx=1:.1 wa=GE ws=10 we=h
+MO	27	3	3	ra=1:.12 wa=0 wp=.8 we=l4
+MO	28	2	4	fm=1 wa=KR ws=7 we=l4
+MO	29	3	3	as=1:.15 wa=GR ws=7 we=t3 wk=5
+MO	30	3	3	ps=2 wa=GE ws=7 we=h
+NP	1	0	0	pr=5 ef=B
+NP	2	0	0	pp=2 ef=H3
+NP	3	0	0	pr=4 ef=rudi
+NP	4	0	0	pr=3 ef=orakel
+NP	5	0	0	pr=3 ef=KR
+NP	6	0	0	pr=4 ef=geist
+NP	7	0	0	pr=1 ef=tausch
+NP	8	0	0	pr=3 ef=fluch
+NP	9	0	0	pr=3 ef=CH
+NP	10	0	0	pr=3 ef=GE
+NP	11	0	0	pr=3 ef=GR
+NP	12	0	0	pr=3 ef=ruhe
+NP	13	0	0	pr=2 ef=rad
+NP	14	0	0	pr=4 ef=ins
+NP	15	0	0	pr=6 ef=2B
+NP	16	0	0	pr=4 ef=g4
+NP	17	0	0	pp=2 ef=P2
+NP	18	0	0	pr=2 ef=karte
+RA	1	0	0	ba=1
+RA	2	0	0	fw=1 bl10=1
+RA	3	0	0	xc=1
+RA	4	0	0	fs=2:.5
+RA	5	0	0	hz=1 zw=1
+RA	6	0	0	sp=1
+RA	7	0	0	ba=1:.12
+RA	8	0	0	xk=1
+RA	9	0	0	blP=1
+RA	10	0	0	xg=-1
+RA	11	0	0	xc=1
+RA	12	0	0	zw=2
+RA	13	0	0	mk=-1
+RA	14	0	0	as=1:.15
+RA	15	0	0	as=1:.12
+RA	16	0	0	rS=2
+RA	17	0	0	bh=1:.8
+RA	18	0	0	hs=1
+RA	19	0	0	bk=3:.4
+RA	20	0	0	ba=2 bh=1
+RA	21	0	0	ba=2:.25
+RA	22	0	0	xr=1
+RA	23	0	0	
+RA	24	0	0	hz=1
+RA	25	0	0	as=1:.35
+RA	26	0	0	k1=1
+RA	27	0	0	ba=1
+RA	28	0	0	fm=1
+RA	29	0	0	vk=1
+RA	30	0	0	ba=2:.45
+RA	31	0	0	i2=1
+RA	32	0	0	bk=2 b1=1
+RA	33	0	0	kof=1
+RA	34	0	0	as=1:.2
+RA	35	0	0	pw=1 pl=-1
+RA	36	0	0	h0=1 hs=2
+RA	37	0	0	vs=2:.2
+RA	38	0	0	fs=1:.3
+RA	39	0	0	b2=1
+RA	40	0	0	fs=1
+RA	41	0	0	am=1:.05
+RA	42	0	0	xc=-1
+RA	43	0	0	ba=2:.12
+RA	44	0	0	xk=1 zw=1
+RA	45	0	0	ba=1:.5
+RA	46	0	0	mn=2
+RA	47	0	0	ba=1:.4
+RA	48	0	0	ba=1:.5
+RA	49	0	0	kn=1
+RA	50	0	0	xg=1
+RA	51	0	0	ba=1:.3
+RA	52	0	0	ba=1:.3
+RA	53	0	0	ls=1
+RA	54	0	0	hk=1
+RA	55	0	0	ba=1:.25
+RA	56	0	0	ba=1
+RA	57	0	0	pk=1
+RA	58	0	0	ba=1:.5
+RA	59	0	0	fw=1 vh=1
+RA	60	0	0	bk=2
+SM	1	0	0	dm=1:.1
+SM	2	0	0	am1=1:.1
+SM	3	0	0	frd=5
+SM	4	0	0	pl=-1
+SM	5	0	0	rh=1:.2
+SM	6	0	0	kak=2
+SM	7	0	0	rk=1
+SM	8	0	0	pr=2 pc=1
+SM	9	0	0	d5=1 a8=1
+SM	10	0	0	pg=-1:.5 pw=1:.5
+SM	11	0	0	rk=2:.3
+SM	12	0	0	lz=3
+TF	7	0	0	
+TF	8	0	0	
+TF	9	0	0	
+TF	10	0	0	
+TF	11	0	0	
+TF	12	0	0	
+TF	13	0	0	
+TF	14	0	0	
+TF	15	0	0	
+TF	16	0	0	
+TF	17	0	0	
+TF	18	0	0	

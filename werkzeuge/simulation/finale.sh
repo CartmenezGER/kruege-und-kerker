@@ -1,0 +1,6 @@
+# Verlorene Finale in Prozent, je Zeile eine Gruppe, Spalten 3/4/5/6 Helden (Mittel)
+# bash finale.sh ["key=wert"]   F="0 3" Längen (0 Probe, 2 kurz, 3 normal, 4 lang), P="A NO TA VE" Gruppen, N Abende
+# A aufmerksam, NO durchschnittlich, VE vergesslich, CL sehr aufmerksam, TA/TC dasselbe und spart alles für die letzte Phase
+cd "$(dirname "$0")"; [ kk3 -nt kk3.cpp ] || g++ -O3 -march=native -o kk3 kk3.cpp || exit 1
+A=""; NO="mut0=.3 mut1=.5 mut2=.7 mutA=.2 idee=.4 hilf=.25 faeh=.6 heilp=.65 heilA=.3 item=.95 wM=.3 wB=.35 wE=.5 raetsel=.6 tisch=.85 klugAuf=.4 kauf=.6"; CL="mut0=1 mut1=1 mut2=1 mutA=.5 idee=.9 hilf=.25 faeh=1 heilp=1 heilA=1 item=1 wM=.7 wB=.7 wE=.9 raetsel=.8 tisch=1 klugAuf=1 kauf=1"; VE="mut0=.2 mut1=.35 mut2=.5 mutA=.1 idee=.3 hilf=.2 faeh=.35 heilp=.4 heilA=.15 item=.85 wM=.2 wB=.25 wE=.4 raetsel=.5 tisch=.75 klugAuf=0 kauf=.4"
+N=${N:-20000}; P="${P:-A NO}"; for F in ${F:-0 3}; do for p in $P; do q="${!p}"; [ $p = TA ] && q="spar=1"; [ $p = TC ] && q="$CL spar=1"; w=""; for n in 3 4 5 6; do w="$w $(./kk3 $F $n $N $q $1 kurz=1)"; done; echo "$w" | awk -v p=$p -v f=$F '{printf "  F%s %-2s %4.0f %4.0f %4.0f %4.0f (%4.1f)",f,p,$1,$2,$3,$4,($1+$2+$3+$4)/4}'; done; done; echo "   $1"

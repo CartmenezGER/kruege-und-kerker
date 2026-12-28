@@ -1,0 +1,17 @@
+[
+{"t": "AU", "name": "Aufträge", "vorspann": "Hulda vergibt den Auftrag im Prolog. Wer dahintersteckt, bestimmt der Erzschurke.", "spalten": ["Auftrag", "Belohnung"], "zug": 6, "n": 12},
+{"t": "EZ", "name": "Erzschurken", "vorspann": "Abwehr, LP und Beweisstücke siehe Teil B.", "spalten": null, "zug": 6, "n": 12},
+{"t": "SM", "name": "Schurkenmacken", "vorspann": "Die Macke gilt im Finale zusätzlich zu den Regeln des Erzschurken.", "spalten": ["Macke", "Regel im Finale"], "zug": 6, "n": 12},
+{"t": "GE", "name": "Gebiete", "vorspann": "Zu Beginn jedes Akts erwürfelt der Kundschafter das Gebiet. Die Gebietsregel gilt für den ganzen Akt.", "spalten": ["Gebiet", "Stimmung", "Gebietsregel"], "zug": 6, "n": 24},
+{"t": "RA", "name": "Räume", "vorspann": "Der Ort jeder normalen Szene. Sein Effekt gilt nur in dieser Szene, egal welche Begegnung dort wartet.", "spalten": ["Ort", "Effekt"], "zug": 12, "n": 60},
+{"t": "MO", "name": "Monster", "vorspann": "Wurf 3 bei Kampf, Wurf 4 bestimmt die Macke. Abwehr und Schaden je Akt siehe Teil B.", "spalten": ["Monster", "LP", "Schaden", "Spezialregel", "Schwäche"], "zug": 6, "n": 30},
+{"t": "MA", "name": "Macken", "vorspann": "Wurf 4 bei Kampf. Die Macke ergänzt das Monster.", "spalten": ["Macke", "Regel"], "zug": 6, "n": 30},
+{"t": "ER", "name": "Ereignisse", "vorspann": "Begegnungen ohne Kampf. Wer würfelt, steht in der Spalte Probe. Sonst würfelt ein Freiwilliger für die Gruppe, findet sich keiner, der Kundschafter.", "spalten": ["Ereignis", "Probe", "Folgen"], "zug": 6, "n": 24},
+{"t": "FR", "name": "Fallen und Rätsel", "vorspann": "Bei Fallen würfelt der Kundschafter, wenn nichts anderes steht. Rätsel löst die Gruppe am echten Tisch in zwei Minuten, eine Grips-Probe (7+) kauft einen Hinweis. Die Lösung nennt die Spielleitung erst nach der Antwort oder nach Ablauf der Zeit.", "spalten": ["Falle oder Rätsel", "Probe oder Lösung", "Folgen"], "zug": 6, "n": 18},
+{"t": "NP", "name": "NPCs und Händler", "vorspann": "Preise zahlt die Gruppe in Schlucken, aufteilbar auf mehrere Personen. Wer nicht kaufen will, zieht weiter.", "spalten": ["Figur", "Angebot", "Preis"], "zug": 6, "n": 18},
+{"t": "BE", "name": "Beute", "vorspann": "Für Schätze, Startausrüstung, Händlerware und besiegte Monster. Jeder Held trägt höchstens drei Gegenstände, übrige kann er verschenken.", "spalten": ["Gegenstand", "Wirkung"], "zug": 18, "n": 60},
+{"t": "AB", "name": "Akt-Bosse", "vorspann": "Abwehr und Schaden je Akt siehe Teil B. Nach dem Sieg bleibt die Trophäe: Die Gruppe nimmt Vorteil und Nachteil oder nichts.", "spalten": null, "zug": 6, "n": 24},
+{"t": "TF", "name": "Tischflüche", "vorspann": "Regeln siehe Teil A.", "spalten": ["Tischfluch"], "zug": 6, "n": 18},
+{"t": "KA", "name": "Katastrophen", "vorspann": "Bei Begegnungssumme 2. Trifft alle.", "spalten": ["Katastrophe", "Folgen"], "zug": 6, "n": 6},
+{"t": "GL", "name": "Glücksfälle", "vorspann": "Bei Begegnungssumme 12. Gilt für alle.", "spalten": ["Glücksfall", "Folgen"], "zug": 6, "n": 6}
+]

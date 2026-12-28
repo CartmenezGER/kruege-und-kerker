@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krüge & Kerker: Abend auslosen</title>
+<meta name="description" content="Auslosung für das kooperative Fantasy-Trinkspiel Krüge & Kerker mit KI-Spielleitung. Zieht aus 354 Karten einen Abend und baut daraus den fertigen Prompt.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(schriften/figtree-400.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(schriften/figtree-600.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(schriften/figtree-700.woff2) format("woff2")}
+@font-face{font-family:"Grenze Gotisch";font-weight:700;font-display:swap;src:url(schriften/grenze-gotisch-700.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0c0e);--ink:light-dark(#241114,#f8ebe9);--leise:light-dark(#6d5054,#c9a9a6);--rot:light-dark(#7d1822,#5f121b);--gelb:#ffc72c;--wuerfel:#e0263c;--feld:light-dark(#f7eeee,#2a1417);--linie:light-dark(#e3d0d0,#4a262b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Grenze Gotisch",Figtree,serif;font-weight:700;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:34px}
+p{margin:0;max-width:62ch}
+.innen{max-width:1040px;margin:0 auto;padding:0 20px}
+button,select,textarea{font:inherit;color:inherit}
+button{min-height:48px;padding:10px 20px;border:0;border-radius:10px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--gelb);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.kopf{background:var(--rot);color:#fff;padding:28px 0 32px}
+.kopf .innen{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 40px;align-items:center}
+.kopf h1{font-size:clamp(44px,8vw,68px)}
+.kopf .wozu{margin-top:10px;font-size:17px;color:#ffe3e0}
+.deckel{width:100%;max-width:340px;justify-self:center;aspect-ratio:1}
+.deckel text{font-family:"Grenze Gotisch",serif;font-weight:700;fill:#3a1206}
+.wahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;border:0;padding:0}
+.wahl legend{padding:0;margin-bottom:8px;font-weight:600}
+.wahl label{position:relative}
+.wahl input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.wahl span{display:block;padding:10px 16px;border-radius:10px;background:#ffffff1f;font-weight:600}
+.wahl input:checked+span{background:#fff;color:#7d1822}
+.wahl input:focus-visible+span{outline:3px solid var(--gelb);outline-offset:3px}
+.los{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.haupt{background:var(--gelb);color:#3a1206;font-size:18px}
+.zweit{background:#ffffff1f;color:#fff}
+.runde{margin-top:18px;background:#ffffff1f;border-radius:10px}
+.runde summary{min-height:48px;padding:12px 16px;cursor:pointer;font-weight:600}
+.runde summary span{font-weight:400;color:#ffe3e0}
+.runde>div{padding:0 16px 16px;display:grid;gap:10px}
+.runde p{font-size:15px;color:#ffe3e0}
+.platz{display:grid;grid-template-columns:1.4em minmax(0,1fr) minmax(0,1.1fr);gap:4px 8px;align-items:center}
+.platz input,.platz select{width:100%;min-height:46px;padding:8px 10px;border:0;border-radius:8px;background:#fff;color:#241114;font:16px/1.3 Figtree,system-ui,sans-serif}
+.platz small{grid-column:2/-1;font-size:14px;line-height:1.4;color:#ffe3e0}.platz small:empty{display:none}
+.haken{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;padding:4px 0}
+.haken input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--gelb)}
+.runde button{justify-self:start}
+.stand{margin-top:16px;min-height:1.55em;font-weight:600}
+.wuerfel{display:flex;gap:8px}
+.wuerfel i{--p:#fff;width:34px;height:34px;border-radius:8px;background:var(--wuerfel);box-shadow:inset 0 0 0 2px #0002;display:grid;place-items:center}
+.wuerfel i+i{--p:#241114;background:#fff}
+.wuerfel i::after{content:"";width:8px;height:8px;border-radius:50%}
+.wuerfel :is([data-w="1"],[data-w="3"],[data-w="5"])::after{background:var(--p)}
+.wuerfel :is([data-w="2"],[data-w="3"])::after{box-shadow:-9px -9px var(--p),9px 9px var(--p)}
+.wuerfel :is([data-w="4"],[data-w="5"])::after{box-shadow:-9px -9px var(--p),9px 9px var(--p),-9px 9px var(--p),9px -9px var(--p)}
+.wuerfel [data-w="6"]::after{box-shadow:-9px -9px var(--p),-9px 0 var(--p),-9px 9px var(--p),9px -9px var(--p),9px 0 var(--p),9px 9px var(--p)}
+.rollt i{animation:roll .6s ease-out}.rollt i+i{animation-duration:.75s}
+@keyframes roll{from{transform:rotate(-540deg) translateY(-26px)}}
+@media(max-width:720px){.kopf .innen{grid-template-columns:minmax(0,1fr)}.deckel{max-width:230px;grid-row:1}.kopf{padding-top:18px}}
+</style>
+<header class="kopf"><div class="innen">
+  <div>
+    <h1>Krüge & Kerker</h1>
+    <p class="wozu">Zieht für heute Abend Räume, Monster, Bosse, Beute und einen Erzschurken aus 354 Karten und baut daraus den fertigen Prompt für eure Spielleitung, eine KI im Chat.</p>
+    <fieldset class="wahl"><legend>Wie lang soll der Abend werden?</legend>
+      <label><input type="radio" name="laenge" value="Kurz" id="l-kurz"><span>Kurz, 4 h</span></label>
+      <label><input type="radio" name="laenge" value="Normal" id="l-normal" checked><span>Normal, 4,5 h</span></label>
+      <label><input type="radio" name="laenge" value="Lang" id="l-lang"><span>Lang, 5 h+</span></label>
+      <label><input type="radio" name="laenge" value="Probe" id="l-probe"><span>Probe, 2 h</span></label>
+    </fieldset>
+    <details class="runde" id="runde"><summary>Wer spielt mit? <span id="rundenstand">Noch niemand eingetragen</span></summary><div>
+      <p>Im Uhrzeigersinn eintragen, dann muss Hulda am Tisch nichts mehr abfragen und das Diktat verhört sich nicht bei den Namen. Der Erste beginnt als Kundschafter: Er würfelt aus, was euch in der ersten Szene erwartet.</p>
+      <div id="plaetze" style="display:grid;gap:10px"></div>
+      <button class="zweit" id="klassen" type="button">Offene Klassen auslosen</button>
+      <label class="haken"><input type="checkbox" id="fuerst">Schattenfürst spielt mit: Im Kampf darf der linke Nachbar auf euren Fehlwurf wetten</label>
+      <label class="haken"><input type="checkbox" id="kennen">Alle kennen das Spiel schon, die Einleitung darf kurz sein</label>
+    </div></details>
+    <div class="los">
+      <button class="haupt" id="ziehen" disabled>Abend auslosen</button>
+      <button class="haupt" id="kopieren" hidden>Prompt kopieren</button>
+      <button class="zweit" id="sichern" hidden>Als Datei sichern</button>
+      <button class="zweit" id="neu" hidden>Neu auslosen</button>
+      <span class="wuerfel" id="wuerfel" aria-hidden="true"><i data-w="3"></i><i data-w="5"></i></span>
+    </div>
+    <p class="stand" id="stand" aria-live="polite">Karten werden gemischt …</p>
+  </div>
+  <svg class="deckel" viewBox="0 0 300 300" role="img" aria-labelledby="dt"><title id="dt">Bierdeckel mit einem Strich pro gespieltem Abend</title>
+    <circle cx="150" cy="150" r="128" fill="none" stroke="#ffc72c" stroke-width="26" stroke-dasharray="0 23.65" stroke-linecap="round"/>
+    <circle cx="150" cy="150" r="130" fill="#ffc72c"/><circle cx="150" cy="150" r="112" fill="none" stroke="#7d1822" stroke-width="3"/>
+    <circle cx="186" cy="176" r="66" fill="none" stroke="#b8741a" stroke-width="7" opacity=".28"/>
+    <path id="bogen" d="M52 150a98 98 0 0 1 196 0" fill="none"/>
+    <text font-size="21"><textPath href="#bogen" startOffset="50%" text-anchor="middle">Zum Gestolperten Greif</textPath></text>
+    <text x="150" y="122" font-size="30" text-anchor="middle">Abend</text>
+    <text x="150" y="190" font-size="84" text-anchor="middle" id="nr">1</text>
+    <g id="striche" stroke="#3a1206" stroke-width="4" stroke-linecap="round"></g>
+  </svg>
+</div></header>
+
+<style>
+.schritte{padding:34px 0 8px}
+.schritte ol{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+.schritte li{border-top:5px solid var(--gelb);padding-top:10px}
+.schritte b{display:block;font-size:18px}
+@media(max-width:720px){.schritte ol{grid-template-columns:minmax(0,1fr);gap:14px}}
+.hand{padding:14px 0}.hand textarea{width:100%;height:150px;margin-top:8px;padding:12px;border:2px solid var(--linie);border-radius:10px;background:var(--feld)}
+</style>
+<section class="schritte"><div class="innen">
+  <h2>So läuft der Abend</h2>
+  <ol>
+    <li><b>Vorbereiten</b>Oben eintragen, wer mitspielt, und jedem den Heldenbogen seiner Klasse geben. Abend auslosen, Prompt kopieren.</li>
+    <li><b>Starten</b>Neuen Chat mit einer KI öffnen, Prompt einfügen, abschicken. Getestet ist das Spiel mit Claude Opus und Sonnet, kleine Modelle vergessen zu viele Regeln. Bitte nicht durchlesen: Darin stehen die Regeln, die Anleitung für die Spielleitung und die Karten des Abends samt Rätsellösungen und Schwächen der Gegner.</li>
+    <li><b>Spielen</b>Die KI spielt Wirtin Hulda. Sie erklärt euer Ziel und lässt jeden seinen Helden vorstellen, dann geht es los. Ihr braucht einen roten und einen weißen Würfel, Getränke und die Diktierfunktion. Stürzt der Chat ab, kopiert ihr den Prompt in einen neuen und hängt aus dem alten den letzten Block „Status“ samt allem danach an.</li>
+    <li><b>Eintragen</b>Am Ende schreibt sie ein Protokoll mit den Nummern der gespielten Karten. Das kommt hier unten rein, dann zieht die Seite nächstes Mal nur neue.</li>
+  </ol>
+  <div class="hand" id="hand" hidden><label for="handtext">Kopieren ging hier nicht von selbst. Tippt in das Feld, wählt alles aus und kopiert es:</label><textarea id="handtext" readonly></textarea></div>
+</div></section>
+
+<style>
+.boegen{padding:30px 0 6px}.boegen[hidden]{display:none}
+.boegen p{margin-top:8px;max-width:62ch}
+.boegen .innen>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:16px}
+.boegen a{text-decoration:none;background:#7d1822;color:#fff;padding:16px 6px 12px;display:grid;justify-items:center;align-content:start;gap:8px;border-radius:12px;font-weight:400}
+.boegen svg{width:54px;height:54px;overflow:visible}
+.boegen b{font:700 21px/1.05 "Grenze Gotisch",Figtree,serif}
+.boegen small{font-size:14px;color:#ffe3e0;overflow-wrap:anywhere}.boegen small:empty{display:none}
+@media(max-width:720px){.boegen .innen>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="boegen" id="boegen" hidden><div class="innen">
+  <h2>Heldenbögen</h2>
+  <p>Ein PDF pro Klasse: vorne Attribute, Lebenspunkte und Fähigkeit, hinten Ziel und Kurzregeln. Antippen zum Herunterladen, für das Handy oder zum Ausdrucken: Beide Seiten passen auf ein A4-Blatt.</p>
+  <div id="bogenliste"></div>
+</div></section>
+
+<style>
+.nach{padding:30px 0}
+.nach .innen>div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 36px;margin-top:14px}
+.nach textarea{width:100%;height:170px;padding:14px;border:2px solid var(--linie);border-radius:10px;background:var(--feld);font-size:16px;resize:vertical}
+.nach label{font-weight:600;display:block;margin-bottom:8px}
+.nach button{margin:12px 10px 0 0}
+.fest{background:var(--rot);color:#fff}.leer{background:var(--feld);color:var(--ink)}
+.liste{margin:0;padding:0;list-style:none}
+.liste li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linie)}
+.liste button{margin:0;flex:none;min-height:44px;padding:6px 14px;font-weight:600}
+@media(max-width:720px){.nach .innen>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="nach"><div class="innen">
+  <h2>Nach dem Abend</h2>
+  <div>
+    <div>
+      <label for="protokoll">Protokoll der Spielleitung einfügen</label>
+      <textarea id="protokoll" placeholder="Das ganze Protokoll reicht, die Nummern wie RA17 oder MO4 finde ich selbst."></textarea>
+      <button class="fest" id="eintragen">Abend eintragen</button><button class="leer" id="ohne">Ohne Protokoll eintragen</button>
+      <p id="meldung" aria-live="polite" style="margin-top:12px;font-weight:600"></p>
+    </div>
+    <div><p style="font-weight:600;margin-bottom:4px">Gespielte Abende</p><ul class="liste" id="abende"><li>Noch keiner. Der erste Strich kommt auf den Deckel, sobald ihr einen Abend eintragt.</li></ul>
+      <p style="font-size:15px;margin-top:14px">Die Liste liegt nur in diesem Browser. Mit einer Sicherung nehmt ihr sie auf ein anderes Gerät mit, und sie übersteht gelöschte Browserdaten.</p>
+      <button class="leer" id="sicherung">Sicherung speichern</button><button class="leer" id="laden">Sicherung laden</button><input type="file" id="datei" accept=".json,application/json" hidden aria-label="Sicherung auswählen"></div>
+  </div>
+</div></section>
+
+<style>
+.vorrat{background:var(--feld);padding:32px 0 40px}
+.vorrat p{margin-top:8px}
+.balken{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 40px;margin-top:18px}
+.balken div{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.4em;gap:10px;align-items:center;font-size:15px}
+.balken s{text-decoration:none;height:16px;border-radius:8px;background:var(--linie);overflow:hidden}
+.balken s i{display:block;height:100%;background:var(--gelb);border-radius:8px}
+.balken em{font-style:normal;white-space:nowrap;text-align:end;font-variant-numeric:tabular-nums;color:var(--leise)}
+@media(max-width:720px){.balken{grid-template-columns:minmax(0,1fr)}.balken div{grid-template-columns:8.8em minmax(0,1fr) 5.2em}}
+.fuss{padding:22px 0 40px;color:var(--leise)}.fuss a{color:inherit}
+</style>
+<section class="vorrat"><div class="innen">
+  <h2 id="reicht">Alles noch ungespielt</h2>
+  <p>Eine gespielte Karte kommt erst wieder dran, wenn alle anderen ihrer Sorte auch gespielt sind.</p>
+  <div class="balken" id="balken"></div>
+</div></section>
+<style>
+.regeln{padding:26px 0 6px}
+.regeln summary{cursor:pointer;font-family:"Grenze Gotisch",Figtree,serif;font-weight:700;font-size:34px;line-height:1.1;padding:8px 0}
+.regeln h3{font-size:20px;margin:26px 0 6px}.regeln p,.regeln ul,.regeln ol{margin:0 0 12px;max-width:68ch}.regeln li{margin:0 0 6px}
+.regeln .scroll{overflow-x:auto;margin:0 0 14px}.regeln table{border-collapse:collapse;font-size:15px}
+.regeln th,.regeln td{text-align:start;padding:7px 14px 7px 0;border-bottom:1px solid var(--linie);vertical-align:top}
+</style>
+<section class="regeln"><div class="innen"><details id="regelwerk"><summary>Regeln für die Runde</summary>
+  <p>Diese Regeln dürfen alle lesen, sie verraten nichts über den Abend. Die Spielleitung ist die KI im Chat. Ihre Antworten haben feste Abschnitte:</p>
+  <ul>
+    <li><b>RECHNUNG</b>: eure Würfe Schritt für Schritt, zum Nachprüfen</li>
+    <li><b>VORLESEN</b>: die Geschichte, einer liest sie laut vor</li>
+    <li><b>GILT</b>: Regeln, die gerade aktiv sind</li>
+    <li><b>TRINKEN</b>: wer wie viele Schlucke trinkt</li>
+    <li><b>DRAN</b>: wer als Nächstes was würfelt</li>
+    <li><b>Status</b>: LP und Schlucke aller Helden, in Kampfrunden nur als „Kurzstatus“. Er ist eure Sicherung, falls der Chat abstürzt</li>
+  </ul>
+  <div id="teil-a"></div></details></div></section>
+<footer class="fuss"><div class="innen"><p>Ab 18. Wer nicht trinken will, spielt mit Wasser mit. Namen und gespielte Abende bleiben in diesem Browser, die Seite schickt nichts weg. Karten im Klartext, also mit Spoilern, und alle Dateien: <a href="https://github.com/CartmenezGER/kruege-und-kerker">Krüge & Kerker auf GitHub</a></p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),NAMEN={},JE={RA:9,BE:8.4,MO:3.8,MA:3.8,GE:3,AB:3,ER:1.9,FR:1,NP:1.5,AU:1,EZ:1,SM:1,TF:1};
+let KAT=[],TAB=[],REGELN='',abende=[];
+const zufall=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/2**32};
+const augen=alt=>{let w;do w=[1+Math.floor(zufall()*6),1+Math.floor(zufall()*6)];while(w.join()===alt.join());return w};
+const mische=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.floor(zufall()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
+const lokal={lies(){try{return JSON.parse(localStorage.getItem('kk-abende')||'[]')}catch{return[]}},schreib(){try{localStorage.setItem('kk-abende',JSON.stringify(abende));return true}catch{return false}}};
+const gespielt=()=>abende.filter(a=>a.status==='gespielt'),offen=()=>abende.filter(a=>a.status==='gezogen').sort((a,b)=>b.zeit-a.zeit)[0];
+const zaehle=()=>{const z={};for(const a of gespielt())for(const i of a.benutzt||[])z[i]=(z[i]||0)+1;return z};
+
+/* Auslosung: erst Ungespieltes, dann das am seltensten Gespielte */
+function ziehe(){const z=zaehle(),aus={},nimm=(l,k)=>mische(l).sort((a,b)=>(z[a.id]||0)-(z[b.id]||0)).slice(0,k);
+  for(const t of TAB){const alle=KAT.filter(e=>e.t===t.t),teil=g=>alle.filter(e=>e.g===g);
+    const l=t.t==='BE'?[...nimm(teil('a'),10),...nimm(teil('b'),8)]:t.t==='FR'?[...nimm(teil('a'),3),...nimm(teil('b'),3)]:nimm(alle,t.zug);
+    aus[t.t]=mische(l).map(e=>e.id)}
+  return aus}
+
+/* Aus einer Auswahl wird Teil C */
+function wurfText(i,n){const w=n<=6?1:n<=12?2:3,r='rot '+(Math.floor(i/w)+1);return w===1?r:r+', weiß '+(w===2?['1–3','4–6']:['1–2','3–4','5–6'])[i%w]}
+/* Die Würfel der Seite legen fest: Rot den Auftrag, Weiß den Erzschurken. Die Schurkenmacke ist die oberste der gemischten */
+const fest=a=>({AU:a.auswahl.AU[(a.wurf?.[0]||1)-1],EZ:a.auswahl.EZ[(a.wurf?.[1]||1)-1],SM:a.auswahl.SM[0]});
+function tabelle(t,ids,f){if(f)ids=[f];const wurf=(i,n)=>f?'steht fest':wurfText(i,n),l=ids.map(i=>KAT.find(e=>e.id===i)),kopf='### '+t.name+'\n\n'+(t.vorspann?t.vorspann+'\n\n':'');
+  if(t.t==='EZ')return kopf+l.map((e,i)=>`${i+1}. ${wurf(i,6)}, ${e.id}: **${e.name}**: ${e.text}\n   - Werte: LP ${e.lp}, Schaden ${e.s}.\n${e.r.map(r=>`   - ${r[0]}: ${r[1]}\n`).join('')}   - Zweite Phase: ${e.p}\n   - Schwäche: ${e.w}`).join('\n');
+  if(t.t==='AB')return kopf+l.map((e,i)=>`${i+1}. ${wurf(i,6)}, ${e.id}: **${e.name}**: ${e.text}\n   - Werte: LP ${e.lp}, Schaden ${e.s}.\n   - Erste Phase: ${e.e}\n   - Zweite Phase: ${e.p}\n   - Schwäche: ${e.w}\n   - Trophäe, ${e.tr[0]}: ${e.tr[1]}`).join('\n');
+  const z=a=>'| '+a.join(' | ')+' |';
+  return kopf+[z(['Wurf','Nr.',...t.spalten]),z(['---','---',...t.spalten.map(()=>'---')]),...l.map((e,i)=>z([wurf(i,l.length),e.id,...e.z]))].join('\n')}
+const reihe=l=>l.length>1?l.slice(0,-1).join(', ')+' und '+l[l.length-1]:l[0]||'';
+const rundentext=r=>{const l=(r?.s||[]).filter(x=>x.n);return l.length?` Unsere Runde, im Uhrzeigersinn: ${reihe(l.map(x=>`${x.n} (${x.k||'Klasse noch offen'})`))}. ${l[0].n} beginnt als Kundschafter. Der Schattenfürst spielt ${r.f?'':'nicht '}mit.${r.a?' Alle kennen das Spiel schon.':''}`:''};
+function prompt(a){const f=fest(a);return `# Krüge & Kerker – Spielleiter-Prompt
+
+Du bist die Spielleitung dieses Spiels, ich sitze mit meiner Runde am Tisch. Teil A enthält die Regeln, Teil B deine Anleitung, Teil C die Tabellen für diesen Abend. Ton und Ausgabeformat aus Teil B gelten hier statt meiner üblichen Vorgaben. Spiellänge: ${a.laenge}. Schon ausgelost: Auftrag ${f.AU}, Erzschurke ${f.EZ}, Schurkenmacke ${f.SM}.${rundentext(a.runde)} Fang sofort mit der Einleitung an, sie steht am Ende von Teil B unter „Start, Abbruch, Ende“.
+
+${REGELN.trim()}
+
+## Teil C – Tabellen für diesen Abend
+
+Die erste Angabe zeigt den Wurf, die zweite die Katalognummer fürs Protokoll. Auftrag, Erzschurke und Schurkenmacke stehen schon fest. 10+ heißt 10 oder mehr, 6− heißt 6 oder weniger. „Pasch“ meint hier jeden Pasch, auch 1-1 und 6-6. LP sind Grundwerte (Teil B), ein Plus aus einem Eintrag ist ein Bonus. Treffer wirken immer zuerst, LP dazu gewinnt nur ein Gegner, der danach noch steht, auch über seinen Startwert hinaus. Schlucke aus einem Eintrag kommen zu denen für verlorene LP dazu.
+
+${TAB.map(t=>tabelle(t,a.auswahl[t.t],f[t.t])).join('\n\n')}
+`}
+
+/* Anzeige */
+const heil=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),tag=z=>new Date(z).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
+function zeige(){const g=gespielt().sort((a,b)=>a.zeit-b.zeit),o=offen(),n=g.length+1;$('nr').textContent=n;$('nr').setAttribute('font-size',n>99?62:84);
+  $('striche').innerHTML=Array.from({length:Math.min(g.length,25)},(_,i)=>{const b=Math.floor(i/5),r=i%5,x=150-Math.min(5,Math.ceil(Math.min(g.length,25)/5))*15+b*32,y=206;return r<4?`<path d="M${x+r*6} ${y}v24"/>`:`<path d="M${x-4} ${y+19}l26 -14"/>`}).join('');
+  $('ziehen').hidden=!!o;$('kopieren').hidden=$('neu').hidden=!o;$('sichern').hidden=!o;$('ziehen').disabled=!KAT.length;
+  if(KAT.length)$('stand').textContent=o?`Abend ${n} ist ausgelost (${o.laenge}, ${tag(o.zeit)}). ${o.wurf?'Rot hat den Auftrag bestimmt, Weiß den Erzschurken. ':''}Prompt kopieren und in einen neuen Chat einfügen.`:'Rot und Weiß bereitlegen, dann kann es losgehen.';
+  if(o){const r=document.querySelector(`input[name=laenge][value="${o.laenge}"]`);if(r)r.checked=true}
+  holeRunde();
+  if(o?.wurf)[...$('wuerfel').children].forEach((e,i)=>e.dataset.w=o.wurf[i]);
+  const l=$('abende');if(g.length){l.replaceChildren(...g.map((a,i)=>{const li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('button');s.textContent=`Abend ${i+1} am ${new Date(a.zeit).toLocaleDateString('de-DE')}, ${(a.benutzt||[]).length} Karten`;b.className='leer';b.textContent='Zurücknehmen';b.onclick=()=>{weg(a);$('meldung').textContent=`Abend ${i+1} ist gelöscht, seine Karten sind wieder frei.`};li.append(s,b);return li}).reverse())}
+  else l.innerHTML='<li>Noch keiner. Der erste Strich kommt auf den Deckel, sobald ihr einen Abend eintragt.</li>';
+  const z=zaehle();let min=99;$('balken').innerHTML=TAB.map(t=>{const ids=KAT.filter(e=>e.t===t.t).map(e=>z[e.id]||0),m=Math.min(...ids),f=ids.filter(c=>c===m).length;if(JE[t.t])min=Math.min(min,m?0:f/JE[t.t]);return `<div><span>${heil(t.name)}</span><s><i style="width:${100*f/ids.length}%"></i></s><em>${f} von ${ids.length}</em></div>`}).join('');
+  $('reicht').textContent=!KAT.length?'Vorrat':min>=2?`Noch etwa ${Math.floor(min)} normale Abende ohne Wiederholung`:min>=1?'Noch etwa ein normaler Abend ohne Wiederholung':'Ab jetzt kommt Bekanntes wieder dran'}
+
+/* Runde: Namen im Uhrzeigersinn mit Klasse, gespeichert beim ausgelosten Abend. Der nächste Abend übernimmt sie */
+let runde={s:[],f:false,a:false},getippt=false,warte=0;
+try{runde={...runde,...JSON.parse(localStorage.getItem('kk-runde')||'{}')}}catch{}
+const besetzt=r=>!!r?.s?.some(x=>x.n);
+const klassen=()=>[...REGELN.matchAll(/^\| [1-6] \| (\S+) \| (\S+) \| (\S+) \| (\S+) \| (\S+) \| (\d+) \|$/gm)].map(m=>({n:m[1],werte:`Kraft ${m[2]}, Geschick ${m[3]}, Grips ${m[4]}, Charme ${m[5]}, ${m[6]} LP`,kann:(REGELN.match(new RegExp('^- '+m[1]+', (.+)$','m'))||[])[1]||''}));
+function baueRunde(){const k=klassen();$('plaetze').replaceChildren(...Array.from({length:6},(_,i)=>{const d=document.createElement('div'),z=document.createElement('span'),n=document.createElement('input'),w=document.createElement('select'),h=document.createElement('small');
+  d.className='platz';z.textContent=i+1;n.placeholder='Name';n.maxLength=20;n.autocomplete='off';n.setAttribute('aria-label',`Name an Platz ${i+1}`);w.setAttribute('aria-label',`Klasse an Platz ${i+1}`);w.append(new Option('Klasse offen',''),...k.map(x=>new Option(x.n,x.n)));n.oninput=w.onchange=merke;d.append(z,n,w,h);return d}));fuelleRunde()}
+function fuelleRunde(){[...$('plaetze').children].forEach((d,i)=>{const x=runde.s[i]||{};d.children[1].value=x.n||'';d.children[2].value=x.k||''});$('fuerst').checked=!!runde.f;$('kennen').checked=!!runde.a;zeigeRunde()}
+function zeigeRunde(){const k=klassen(),l=runde.s.filter(x=>x.n);[...$('plaetze').children].forEach(d=>{const x=k.find(y=>y.n===d.children[2].value);d.children[3].textContent=x?`${x.werte}. ${x.kann}`:''});
+  zeigeBoegen();$('rundenstand').textContent=!l.length?'Noch niemand eingetragen':reihe(l.map(x=>x.n))+(l.length<3?', es fehlen noch welche':'')}
+function merke(){runde={s:[...$('plaetze').children].map(d=>({n:d.children[1].value.trim(),k:d.children[2].value})),f:$('fuerst').checked,a:$('kennen').checked};getippt=true;zeigeRunde();try{localStorage.setItem('kk-runde',JSON.stringify(runde))}catch{}clearTimeout(warte);warte=setTimeout(()=>{const o=offen();if(o){getippt=false;halte({...o,runde})}},600)}
+function holeRunde(){if(getippt||$('runde').contains(document.activeElement)||!$('plaetze').children.length)return;const o=offen(),a=besetzt(o?.runde)?o:besetzt(runde)?null:gespielt().sort((a,b)=>b.zeit-a.zeit).find(x=>besetzt(x.runde));if(a&&JSON.stringify(a.runde)!==JSON.stringify(runde)){runde=a.runde;fuelleRunde()}}
+$('fuerst').onchange=$('kennen').onchange=merke;
+$('klassen').onclick=()=>{const f=[...$('plaetze').children].filter(d=>d.children[1].value.trim()&&!d.children[2].value),schon=[...$('plaetze').children].map(d=>d.children[2].value),frei=mische(klassen().map(x=>x.n).filter(n=>!schon.includes(n)));f.forEach(d=>{d.children[2].value=frei.pop()||''});merke()};
+
+/* Heldenbögen: eine PDF pro Klasse neben der Seite. Eingetragene Spieler stehen bei ihrer Klasse */
+const BILD={"Raufbold": "<g transform=\"rotate(38 60 60)\"><path d=\"M50 8c-9 3-13 16-11 32 2 15 9 26 12 34l3 36c0 4 3 7 7 7s7-3 7-7l3-36c3-8 10-19 12-34 2-16-3-29-12-32-7-3-14-3-21 0z\" fill=\"#ffc72c\"/><path d=\"M54 78h14M54.500 88h13\" stroke=\"#4d0b14\" stroke-width=\"3.500\" stroke-linecap=\"round\"/><g fill=\"#fff\"><path d=\"M40 24 24 18l14 15zM39 44 23 45l18 9zM82 24l16-6-14 15zM83 44l16 1-18 9zM56 6l5-13 5 13z\"/></g><g fill=\"#4d0b14\"><circle cx=\"54\" cy=\"26\" r=\"3\"/><circle cx=\"68\" cy=\"34\" r=\"3\"/><circle cx=\"56\" cy=\"48\" r=\"3\"/></g></g>", "Langfinger": "<path d=\"M4 46c14-14 34-14 46-4 6 5 14 5 20 0 12-10 32-10 46 4 1 22-10 38-28 38-14 0-20-8-28-8s-14 8-28 8C14 84 3 68 4 46z\" fill=\"#ffc72c\"/><path d=\"M4 50c-5 10-6 22-2 34M116 50c5 10 6 22 2 34\" stroke=\"#ffc72c\" stroke-width=\"6\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"34\" cy=\"60\" rx=\"15\" ry=\"11\" fill=\"#fff\"/><ellipse cx=\"86\" cy=\"60\" rx=\"15\" ry=\"11\" fill=\"#fff\"/><circle cx=\"42\" cy=\"60\" r=\"6.500\" fill=\"#4d0b14\"/><circle cx=\"94\" cy=\"60\" r=\"6.500\" fill=\"#4d0b14\"/>", "Schwafelmagier": "<path d=\"M30 88C40 62 46 34 66 10c6-6 14-4 22 4-8-1-13 2-14 8-1 20 8 44 18 66z\" fill=\"#ffc72c\"/><path d=\"M31 82c18 8 42 8 60 0l3 12c-22 9-46 9-66 0z\" fill=\"#4d0b14\"/><ellipse cx=\"61\" cy=\"98\" rx=\"56\" ry=\"13\" fill=\"#ffc72c\"/><path d=\"M31 82c18 8 42 8 60 0l3 13c-22 9-46 9-66 0z\" fill=\"#4d0b14\"/><g fill=\"#fff\"><path d=\"m60 44 4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z\"/><circle cx=\"72\" cy=\"30\" r=\"3.500\"/><circle cx=\"50\" cy=\"76\" r=\"2.500\"/><circle cx=\"80\" cy=\"74\" r=\"3\"/></g>", "Bierbarde": "<g transform=\"rotate(40 60 60)\"><rect x=\"54\" y=\"-4\" width=\"12\" height=\"62\" rx=\"3\" fill=\"#fff\"/><path d=\"M50-14h20l-3 14H53z\" fill=\"#ffc72c\"/><path d=\"M48-9h-7M48-2h-6M72-9h7M72-2h6\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M60 40c20 0 34 20 34 42 0 21-15 34-34 34s-34-13-34-34c0-22 14-42 34-42z\" fill=\"#ffc72c\"/><circle cx=\"60\" cy=\"74\" r=\"12\" fill=\"#4d0b14\"/><path d=\"M47 101h26\" stroke=\"#4d0b14\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M56 4v95M60 4v95M64 4v95\" stroke=\"#4d0b14\" stroke-width=\"1.300\"/></g>", "Schaumpriester": "<ellipse cx=\"54\" cy=\"11\" rx=\"30\" ry=\"8\" fill=\"none\" stroke=\"#ffc72c\" stroke-width=\"6\"/><path d=\"M88 56h10c10 0 15 7 15 17s-6 19-16 19h-9\" fill=\"none\" stroke=\"#ffc72c\" stroke-width=\"8\"/><path d=\"M20 44h70v62c0 6-4 10-10 10H30c-6 0-10-4-10-10z\" fill=\"#ffc72c\"/><path d=\"M38 66v36M55 66v36M72 66v36\" stroke=\"#4d0b14\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".85\"/><path d=\"M14 46c-4-12 6-20 15-17 4-9 18-10 24-3 7-6 18-4 21 4 10-3 20 5 17 16-2 7-9 9-14 7-1 8-12 9-15 2-6 6-15 5-18-1-4 6-13 5-15-2-7 2-13-1-15-6z\" fill=\"#fff\"/>", "Steuerprüfer": "<path d=\"M60 4c12 0 20 8 20 18 0 12-9 16-9 30h22c7 0 11 4 11 11v13H16V63c0-7 4-11 11-11h22c0-14-9-18-9-30C40 12 48 4 60 4z\" fill=\"#ffc72c\"/><rect x=\"16\" y=\"80\" width=\"88\" height=\"9\" fill=\"#4d0b14\"/><text x=\"60\" y=\"72\" font-family=\"Figtree\" font-weight=\"700\" font-size=\"17\" text-anchor=\"middle\" fill=\"#4d0b14\">BEZAHLT</text><path d=\"M14 104h92\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M30 115h60\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/>"};
+const datei=k=>'boegen/'+k.toLowerCase().replace('ü','ue')+'.pdf';
+function zeigeBoegen(){$('boegen').hidden=!REGELN;$('bogenliste').replaceChildren(...klassen().map(k=>{const a=document.createElement('a'),t=document.createElement('b'),n=document.createElement('small');a.href=datei(k.n);a.download=`Heldenbogen ${k.n}.pdf`;a.innerHTML=`<svg viewBox="0 0 120 120" aria-hidden="true">${BILD[k.n]}</svg>`;t.textContent=k.n;n.textContent=runde.s.filter(x=>x.n&&x.k===k.n).map(x=>x.n).join(', ');a.append(t,n);return a}))}
+
+/* Teil A zum Nachlesen, ohne Spoiler. Überschrift und der Satz zu Teil B und C gehören nur in den Prompt */
+function zeigeRegeln(){const f=s=>heil(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'),a=REGELN.split('## Teil B')[0].split('\n\n').slice(1).filter(b=>!/^Diesen Teil/.test(b));
+  $('teil-a').innerHTML=a.map(b=>{const z=b.trim().split('\n');if(!z[0])return'';if(z[0].startsWith('### '))return`<h3>${f(z[0].slice(4))}</h3>`;
+    if(z[0][0]==='|'){const r=z.map(l=>l.split('|').slice(1,-1).map(c=>f(c.trim())));return`<div class="scroll"><table><tr>${r[0].map(c=>`<th>${c}</th>`).join('')}</tr>${r.slice(2).map(l=>`<tr>${l.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`}
+    if(/^(- |\d+\. )/.test(z[0])){const o=z[0][0]!=='-';return`<${o?'ol':'ul'}>${z.map(l=>`<li>${f(l.replace(/^(- |\d+\. )/,''))}</li>`).join('')}</${o?'ol':'ul'}>`}
+    return`<p>${f(b)}</p>`}).join('')}
+
+/* Speichern im Browser. Klappt das nicht, etwa im privaten Fenster, läuft die Seite trotzdem, vergisst den Abend aber beim Schließen */
+function sichere(){if(!lokal.schreib())$('meldung').textContent='Dieser Browser speichert nichts, der Abend ist nach dem Schließen weg.'}
+function halte(a){const i=abende.findIndex(x=>x.id===a.id);if(i<0)abende.push(a);else abende[i]=a;zeige();sichere()}
+function weg(a){abende=abende.filter(x=>x.id!==a.id);zeige();sichere()}
+function lade(name,inhalt,art){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([inhalt],{type:art}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+const laenge=()=>document.querySelector('input[name=laenge]:checked').value;
+function lose(){clearTimeout(warte);getippt=false;const o=offen();if(o)weg(o);const w=$('wuerfel');w.classList.remove('rollt');void w.offsetWidth;w.classList.add('rollt');const zeit=Date.now();halte({id:'a'+zeit,zeit,laenge:laenge(),status:'gezogen',auswahl:ziehe(),benutzt:[],runde,wurf:augen([...w.children].map(e=>+e.dataset.w))})}
+$('ziehen').onclick=lose;$('neu').onclick=lose;
+document.querySelectorAll('input[name=laenge]').forEach(r=>r.onchange=()=>{const o=offen();if(o)halte({...o,laenge:laenge()})});
+$('kopieren').onclick=async()=>{const o=offen();if(!o)return;const t=prompt({...o,laenge:laenge(),runde});try{await navigator.clipboard.writeText(t);$('stand').textContent='Kopiert. Jetzt in einen neuen Chat einfügen und abschicken.';$('hand').hidden=true}catch{$('hand').hidden=false;$('handtext').value=t;$('handtext').focus();$('handtext').select();$('stand').textContent='Der Prompt steht weiter unten zum Kopieren bereit.'}};
+$('sichern').onclick=()=>{const o=offen();if(!o)return;lade(`Krüge und Kerker - Abend ${gespielt().length+1}.txt`,prompt({...o,laenge:laenge(),runde}),'text/plain;charset=utf-8');$('stand').textContent='Datei heruntergeladen. Im neuen Chat anhängen und abschicken.'};
+$('eintragen').onclick=()=>{const m=$('meldung'),f=[...new Set([...$('protokoll').value.toUpperCase().matchAll(/\b(AU|EZ|SM|GE|RA|MO|MA|ER|FR|NP|BE|AB|TF|KA|GL)[\s-]?(\d{1,2})\b/g)].map(x=>x[1]+ +x[2]))].filter(i=>KAT.some(e=>e.id===i));
+  if(!f.length){m.textContent='In diesem Text stehen keine Kartennummern, etwa RA17 oder MO4. Bittet die Spielleitung um das Protokoll mit Katalognummern.';return}
+  halte({...(offen()||{id:'a'+Date.now(),laenge:laenge(),auswahl:{}}),status:'gespielt',benutzt:f,zeit:Date.now()});$('protokoll').value='';m.textContent=`Eingetragen: ${f.length===1?'Eine Karte gilt':f.length+' Karten gelten'} jetzt als gespielt.`};
+$('ohne').onclick=()=>{const o=offen(),m=$('meldung');if(!o){m.textContent='Es ist kein Abend ausgelost. Lost zuerst oben einen aus.';return}
+  halte({...o,status:'gespielt',benutzt:Object.values(o.auswahl).flat(),zeit:Date.now()});m.textContent='Eingetragen. Ohne Protokoll gelten alle Karten dieses Abends als gespielt, auch die nicht gewürfelten.'};
+
+/* Sicherung: alle Abende und die Runde als Datei. Beim Laden kommt dazu, was fehlt */
+$('sicherung').onclick=()=>{lade('Krüge und Kerker - Sicherung.json',JSON.stringify({spiel:'kruege-und-kerker',abende,runde},null,1),'application/json');$('meldung').textContent='Sicherung heruntergeladen.'};
+$('laden').onclick=()=>$('datei').click();
+$('datei').onchange=async e=>{const m=$('meldung'),d=e.target.files[0];e.target.value='';if(!d)return;
+  try{const j=JSON.parse(await d.text());if(j.spiel!=='kruege-und-kerker'||!Array.isArray(j.abende))throw 0;
+    const gut=j.abende.filter(a=>a&&typeof a.id==='string'&&/^(gezogen|gespielt)$/.test(a.status)&&Number.isFinite(a.zeit)&&/^(Kurz|Normal|Lang|Probe)$/.test(a.laenge)&&a.auswahl&&Array.isArray(a.benutzt||[])),neu=gut.filter(a=>!abende.some(x=>x.id===a.id));
+    abende.push(...neu);if(!besetzt(runde)&&Array.isArray(j.runde?.s)&&besetzt(j.runde)){runde={s:j.runde.s,f:!!j.runde.f,a:!!j.runde.a};fuelleRunde();merke()}zeige();sichere();m.textContent=neu.length?`${neu.length===1?'Ein Abend':neu.length+' Abende'} dazugekommen.`:'Alles aus dieser Sicherung ist schon da.'}
+  catch{m.textContent='Das ist keine Sicherung von Krüge & Kerker.'}};
+/* Zweiter Tab offen: denselben Stand zeigen */
+addEventListener('storage',e=>{if(e.key==='kk-abende'){abende=lokal.lies();zeige()}});
+
+(async()=>{abende=lokal.lies();zeige();
+  try{const h=async(u,a)=>{const r=await fetch(u);if(!r.ok)throw new Error(u);return a(r)};[TAB,KAT,REGELN]=await Promise.all([h('tabellen.json',r=>r.json()),h('katalog.json',r=>r.json()),h('regeln.md',r=>r.text())]);zeigeRegeln();baueRunde();zeige()}
+  catch{$('stand').textContent='Die Karten ließen sich nicht laden. Bitte die Seite neu öffnen.'}})();
+}
+</script>
+</body>
+</html>
